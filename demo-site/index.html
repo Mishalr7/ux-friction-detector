@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LuxeStore - Premium E-Commerce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6366f1; /* Indigo 500 */
+      --primary-hover: #4f46e5;
+      --bg-color: #f8fafc;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    /* Navbar */
+    header {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+    
+    .logo span {
+      color: var(--primary);
+    }
+    
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+    
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    
+    nav a:hover {
+      color: var(--primary);
+    }
+    
+    .cart-btn {
+      background: var(--text-main);
+      color: var(--surface);
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 99px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    
+    .cart-btn:hover {
+      transform: scale(1.05);
+    }
+    
+    /* Hero Section (Friction: Rage Clicks) */
+    .hero {
+      position: relative;
+      margin: 2rem 5%;
+      border-radius: 24px;
+      overflow: hidden;
+      height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #c4b5fd 0%, #a78bfa 100%);
+      color: white;
+      text-align: center;
+      /* Intentionally not clickable as a whole to generate rage clicks if they try to click the banner */
+    }
+    
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=2000') center/cover;
+      opacity: 0.4;
+      mix-blend-mode: overlay;
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      padding: 2rem;
+    }
+    
+    .hero h1 {
+      font-size: 3.5rem;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    .hero p {
+      font-size: 1.25rem;
+      opacity: 0.9;
+      margin-bottom: 2rem;
+    }
+    
+    .fake-hero-button {
+      display: inline-block;
+      background: white;
+      color: var(--primary);
+      padding: 1rem 2.5rem;
+      border-radius: 99px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      /* Intentionally missing cursor: pointer and click action to generate rage clicks */
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    /* Product Grid */
+    .section-title {
+      margin: 4rem 5% 2rem;
+      font-size: 2rem;
+      font-weight: 600;
+    }
+    
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      padding: 0 5%;
+    }
+    
+    /* Friction: Dead Clicks on Product Cards */
+    .product-card {
+      background: var(--surface);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -2px rgba(0,0,0,0.05);
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    
+    /* Looks clickable but only the specific "Add to cart" button or title is */
+    .product-card:hover {
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.05);
+      transform: translateY(-4px);
+    }
+    
+    .product-img {
+      height: 250px;
+      width: 100%;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .product-info {
+      padding: 1.5rem;
+    }
+    
+    .product-category {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+    
+    .product-title {
+      font-size: 1.25rem;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+    }
+    
+    .product-price {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+    }
+    
+    .btn-outline {
+      display: block;
+      width: 100%;
+      padding: 0.75rem;
+      text-align: center;
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      border-radius: 8px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Dead click button */
+    .btn-dead {
+      opacity: 0.9;
+    }
+    
+    /* Scroll Content */
+    .long-content {
+      padding: 4rem 5%;
+      margin-top: 4rem;
+      background: white;
+      border-top: 1px solid var(--border);
+    }
+    
+    .long-content h2 {
+      margin-bottom: 1.5rem;
+      font-size: 2.5rem;
+    }
+    
+    .long-content p {
+      color: var(--text-muted);
+      max-width: 800px;
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    footer {
+      background: var(--text-main);
+      color: white;
+      padding: 4rem 5%;
+      margin-top: auto;
+    }
+    
+    .admin-bar {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 0.5rem;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 500;
+      position: sticky;
+      top: 0;
+      z-index: 101;
+    }
+    
+    /* Adjust header for admin bar */
+    header {
+      top: 36px;
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-bar">
+    Demo Mode Active • Tracker is recording interactions for the dashboard.
+  </div>
+
+  <header>
+    <a href="#" class="logo">Luxe<span>Store</span></a>
+    <nav>
+      <ul>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Women</a></li>
+        <li><a href="#">Men</a></li>
+        <li><a href="#">Accessories</a></li>
+      </ul>
+    </nav>
+    <button class="cart-btn" onclick="alert('Proceeding to checkout!')">Cart (3)</button>
+  </header>
+
+  <!-- Hero Section: Generating Rage Clicks -->
+  <!-- Users will try to click the fake-hero-button but it's a div without a link or handler -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Summer Collection is Here</h1>
+      <p>Elevate your wardrobe with our latest sustainable premium pieces designed for the modern lifestyle.</p>
+      <div class="fake-hero-button">Shop the Collection</div>
+    </div>
+  </section>
+
+  <h2 class="section-title">Trending Now</h2>
+
+  <section class="products">
+    <!-- Product 1: Real button -->
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&q=80&w=600" alt="Premium T-Shirt" class="product-img" />
+      <div class="product-info">
+        <div class="product-category">Men's Apparel</div>
+        <h3 class="product-title">Essence Cotton Tee</h3>
+        <div class="product-price">$45.00</div>
+        <button class="btn-outline" onclick="alert('Added Essential Cotton Tee to cart!')">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Product 2: Dead click card (missing button handler, user might click the image expecting it to route) -->
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&q=80&w=600" alt="Leather Shoes" class="product-img" />
+      <div class="product-info">
+        <div class="product-category">Footwear</div>
+        <h3 class="product-title">Classic Oxford Shoes</h3>
+        <div class="product-price">$185.00</div>
+        <!-- Intentionally no click handler, leading to dead clicks -->
+        <button class="btn-outline btn-dead">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Product 3: Real button -->
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1584916201218-f4242ceb4809?auto=format&fit=crop&q=80&w=600" alt="Minimalist Watch" class="product-img" />
+      <div class="product-info">
+        <div class="product-category">Accessories</div>
+        <h3 class="product-title">Chronograph Watch</h3>
+        <div class="product-price">$220.00</div>
+        <button class="btn-outline" onclick="alert('Added Watch to cart!')">Add to Cart</button>
+      </div>
+    </div>
+    
+    <!-- Product 4: Dead clicks -->
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&q=80&w=600" alt="Sunglasses" class="product-img" />
+      <div class="product-info">
+        <div class="product-category">Accessories</div>
+        <h3 class="product-title">Polarized Sunglasses</h3>
+        <div class="product-price">$95.00</div>
+        <!-- Intentionally an unclickable div styled like a button to simulate severe UX friction -->
+        <div class="btn-outline btn-dead" style="cursor: default;">Add to Cart</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scroll content to generate scroll depth tracking & abandonment -->
+  <section class="long-content">
+    <h2>Our Story</h2>
+    <p>Founded in 2026, LuxeStore began with a simple mission: to provide high-quality, sustainable fashion without compromising on style. We believe that what you wear is an extension of who you are, which is why we meticulously design every piece in-house.</p>
+    <p>Our materials are sourced from ethical suppliers across the globe, ensuring that every garment has a low environmental impact while maintaining exceptional durability and comfort.</p>
+    <br><br><br><br><br>
+    <h2>Sustainability First</h2>
+    <p>The fashion industry is responsible for a significant portion of global emissions. We're actively working to change that. By using recycled materials and implementing zero-waste production methods, we're building a brand that cares for the planet.</p>
+    <br><br><br><br><br>
+    <h2>Join the Club</h2>
+    <p>Become a LuxeStore member and get exclusive access to limited drops, private sales, and free shipping on all orders. Sign up today and instantly receive 15% off your first purchase.</p>
+    <br><br><br><br><br>
+  </section>
+
+  <footer>
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 2rem;">
+      <div>
+        <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Luxe<span>Store</span></h3>
+        <p style="color: #94a3b8; max-width: 300px;">Elevating everyday essentials with a focus on quality, sustainability, and timeless design.</p>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 1rem;">Shop</h4>
+        <ul style="list-style: none; color: #94a3b8; line-height: 2;">
+          <li>All Products</li>
+          <li>New Arrivals</li>
+          <li>Best Sellers</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 1rem;">Support</h4>
+        <ul style="list-style: none; color: #94a3b8; line-height: 2;">
+          <li>FAQ</li>
+          <li>Shipping & Returns</li>
+          <li>Contact Us</li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #334155; color: #64748b; font-size: 0.9rem; text-align: center;">
+      © 2026 LuxeStore Demo. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Tracker Configuration
+    window.UX_FRICTION_API = 'http://localhost:3001';
+    window.UX_FRICTION_WEBSITE_ID = 'demo';
+  </script>
+  <script src="http://localhost:3001/tracker/tracker.js"></script>
+</body>
+</html>

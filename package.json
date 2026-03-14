@@ -1,0 +1,15 @@
+{
+  "name": "ux-friction-detector",
+  "version": "1.0.0",
+  "description": "Automatically detects UX problems on websites using interaction data and AI suggestions",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && cd server && npm install && cd ../client && npm install",
+    "server": "cd server && npm run dev",
+    "client": "cd client && npm run dev",
+    "dev": "concurrently \"npm run server\" \"npm run client\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
